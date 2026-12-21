@@ -239,6 +239,9 @@
     .badge-official { background: rgba(52, 211, 153, 0.16); color: var(--green); }
     .badge-specifications { background: var(--accent-soft); color: var(--accent); }
     .badge-articles { background: rgba(79, 195, 247, 0.14); color: var(--blue); }
+    .badge-mannol { background: rgba(254, 204, 0, 0.18); color: #FECC00; }
+    .badge-zic { background: rgba(229, 0, 70, 0.18); color: #ff4d7d; }
+    .badge-ravenol { background: rgba(167, 139, 250, 0.18); color: #a78bfa; }
 
     .doc-item-title {
       font-size: 13.5px;
@@ -444,23 +447,26 @@
 
         <div class="cat-tabs" id="cat-tabs">
           <button class="pill active" data-cat="all">Все</button>
-          <button class="pill" data-cat="official">API.org</button>
-          <button class="pill" data-cat="specifications">Спецификации</button>
+          <button class="pill" data-cat="brand-mannol">MANNOL</button>
+          <button class="pill" data-cat="brand-zic">ZIC</button>
+          <button class="pill" data-cat="brand-ravenol">RAVENOL</button>
+          <button class="pill" data-cat="specifications">Стандарты</button>
           <button class="pill" data-cat="articles">Статьи</button>
+          <button class="pill" data-cat="official">API.org</button>
         </div>
 
         <div class="quick-tags">
-          <button class="tag-btn" data-q="ACEA">ACEA</button>
-          <button class="tag-btn" data-q="API SP">API SP/SQ</button>
-          <button class="tag-btn" data-q="GL-4">GL-4/GL-5</button>
+          <button class="tag-btn" data-q="5W-30">5W-30</button>
+          <button class="tag-btn" data-q="5W-40">5W-40</button>
+          <button class="tag-btn" data-q="0W-20">0W-20</button>
+          <button class="tag-btn" data-q="75W-90">75W-90</button>
+          <button class="tag-btn" data-q="ACEA C3">ACEA C3</button>
+          <button class="tag-btn" data-q="VW 504">VW 504/507</button>
           <button class="tag-btn" data-q="ATF">ATF</button>
           <button class="tag-btn" data-q="CVT">CVT</button>
-          <button class="tag-btn" data-q="JASO">JASO</button>
-          <button class="tag-btn" data-q="VW">VW</button>
-          <button class="tag-btn" data-q="MB 229">MB 229</button>
-          <button class="tag-btn" data-q="BMW">BMW</button>
+          <button class="tag-btn" data-q="GL-4">GL-4/GL-5</button>
+          <button class="tag-btn" data-q="JASO MA2">JASO MA2</button>
           <button class="tag-btn" data-q="HTHS">HTHS</button>
-          <button class="tag-btn" data-q="LSPI">LSPI</button>
         </div>
       </div>
 
@@ -662,6 +668,9 @@
       function badgeLabel(cat) {
         if (cat === 'official') return ['API.org', 'badge-official'];
         if (cat === 'specifications') return ['Spec', 'badge-specifications'];
+        if (cat === 'brand-mannol') return ['MANNOL', 'badge-mannol'];
+        if (cat === 'brand-zic') return ['ZIC', 'badge-zic'];
+        if (cat === 'brand-ravenol') return ['RAVENOL', 'badge-ravenol'];
         return ['Article', 'badge-articles'];
       }
 

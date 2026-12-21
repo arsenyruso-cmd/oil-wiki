@@ -1,0 +1,292 @@
+---
+title: "MANNOL ATF AG55"
+category: brand-mannol
+brand: MANNOL
+source_url: https://www.mannol.de/ru/produkty/atf-premium-quality-line/mannol-atf-ag55
+fetched_at: 2026-12-21
+---
+
+# MANNOL ATF AG55
+
+**Артикул / код:** `MN8212-1`
+
+## Спецификации (Specifications)
+
+- JASO Type 1A
+
+## Соответствия и рекомендации (Recommendation)
+
+- AISIN JWS 3324 ATF, ATF‐0WS
+- ATF 134
+- ALLISON C4
+- ATF 3353
+- ATF JWS 3309
+- ACURA Z-1
+- ATF L12108
+- VOLKSWAGEN G 052 025-A2
+- ATF M‐1375.4
+- VOLKSWAGEN G 052 055
+- ATF M‐1375.6
+- VOLKSWAGEN G 052 162 -A1
+- BENTLEY PY112995PA
+- VOLKSWAGEN G 052 162-A2
+- BENTLEY Oil No. JNV 862 564 D
+- VOLKSWAGEN G US 000 162
+- BMW ATF 3+ (Oil No. 83 22 2 289 720)
+- VOLKSWAGEN G 055 025-A2
+- VOLKSWAGEN G 055 005
+- BMW ATF6
+- VOLKSWAGEN G 052 990-A2
+- BMW M‐L12108
+- ZF TE-ML 11A
+- BMW 83 22 0 142 516
+- ZF TE-ML 11B
+- FORD XT-10-QLV (LV)
+- BMW 83 22 0 397 114
+- FORD XT-2-QDX (M)
+- FORD XT-2-QSM [Syn]
+- FORD XT-8-QAW (Premium)
+- FORD XT-5-QM
+- FORD WSS-M2C922-A1
+- FORD XT-9- QMM5 [FRN5]
+- FORD XT-5-DM [V]
+- BMW 83 22 2 152 426
+- CHRYSLER ATF+/ATF+2/ATF+3/ATF+4
+- CHRYSLER AS68RC ATF
+- CHRYSLER SP-III
+- BMW 83 22 2 163 514
+- JEEP ATF+/ATF+2/ATF+3/ATF+4
+- JEEP AS68RC ATF
+- JEEP SP-III
+- BMW 83 22 2 289 720
+- DODGE ATF+/ATF+2/ATF+3/ATF+4
+- DODGE AS68RC ATF
+- DODGE SP-III
+- BMW 83 22 2 305 396
+- BMW 81 22 9 400 272
+- BMW 83 22 9 407 765
+- BMW 81 22 9 407 858
+- BMW 83 22 0 024 249
+- BMW 83 22 0 026 922
+- BMW 83 22 0 402 413
+- BMW 83 22 0 403 248
+- BMW 83 22 7 542 290
+- BMW 83 22 9 407 807
+- BMW 81 22 9 400 275
+- BMW 81 22 9 407 859
+- BMW 83 22 0 024 359
+- BMW 83 22 0 403 249
+- BMW 83 22 2 305 397
+- HONDA Z-1
+- BMW 83 22 2 355 599
+- MINI 81 22 9 400 272
+- MINI 81 22 9 407 858
+- MINI 83 22 0 024 249
+- MINI 83 22 0 026 922
+- MINI 83 22 0 402 413
+- MINI 83 22 0 403 248
+- MINI 83 22 7 542 290
+- MINI 83 22 9 407 765
+- MINI 81 22 9 400 275
+- MINI 81 22 9 407 859
+- MINI 83 22 0 024 359
+- MINI 83 22 9 407 807
+- MINI 83 22 0 403 249
+- BMW 83 22 2 355 601
+- FCA 8 & 9 Speed ATF, 68218925AA/AB
+- FCA AW‐1, 68092912AA
+- FCA Dex‐VI, 68043742AA
+- FCA Fiat 9.55550‐AV2
+- FCA Fiat 9.55550‐AV5
+- GM Dexron II-E
+- GM Dexron II
+- GM Dexron II-D
+- GM Dexron III-G
+- GM Dexron III-H
+- GM Dexron T-IV
+- GM 19 40 700
+- GM 21005966 Transaxle
+- GM 22717466
+- GM 88900925
+- GM Type A Suffix A
+- GM 9986195
+- GM 19 40 767
+- FCA Fiat 9.55550‐AV6
+- MB 236.5
+- MB 236.10
+- MB 236.11
+- OPEL 19 40 700
+- OPEL 19 40 767
+- OPEL 21005966 Transaxle
+- OPEL 22717466
+- OPEL 88900925
+- OPEL 9986195
+- OPEL T-IV
+- SATURN 19 40 700
+- SATURN 19 40 767
+- SATURN 21005966 Transaxle
+- SATURN 22717466
+- SATURN 88900925
+- SATURN 9986195
+- SATURN T-IV
+- FCA 5127382
+- FCA 68157995AA/AB
+- LINCOLN XT-2-QDX [M]
+- LINCOLN XT-2-QSM [Syn]
+- LINCOLN XT-5-QM
+- LINCOLN XT-8-QAW [Premium]
+- LINCOLN XT-5-DM [V]
+- LINCOLN XT-9- QMM5 [FRN5]
+- LINCOLN WSS-M2C922-A1
+- FCA SP‐4, 68171866AA
+- HYUNDAI ATF Red-1K
+- HYUNDAI Genuine ATF
+- HYUNDAI JWS-3309 T-4
+- HYUNDAI UM040 CH20 Red-1
+- HYUNDAI SP-II, SP-III
+- MERCURY WSS-M2C922-A1
+- FCA SP‐IV, 68171866AA
+- VOLVO 1161521
+- VOLVO 1161640
+- VOLVO 1161540
+- MERCURY XT-2-QDX [M]
+- MERCURY XT-2-QSM [Syn]
+- MERCURY XT-5-QM
+- MERCURY XT-5-DM [V]
+- MERCURY XT-8-QAW [Premium]
+- MERCURY XT-9- QMM5 [FRN5]
+- FCA SP‐IV, 68171869AA
+- IDEMITSU ATF HP
+- IDEMITSU K17
+- FCA SP‐IV‐M, 68171866AB, SP‐IV‐M1
+- ISUZU ATF II, ATF III
+- ISUZU Genuine ATF
+- ISUZU 08200-9001
+- FORD XT‐10‐QLV [LV]
+- JAGUAR JLM 20238/20292/21044/K17
+- JAGUAR WSS-M2C922-A1
+- FORD XT‐6‐QSP [SP]
+- MAN 339A
+- GM AW‐1, 19256039
+- MAZDA F-1
+- MAZDA JWS3317
+- MAZDA M-5, XT-9-QMM5
+- MAZDA M-III, Type T-IV
+- GM Dex HP [GMW 16974]
+- MITSUBISHI ATF-J2
+- MITSUBISHI SP, MS991156
+- MITSUBISHI SP-II, SP-III
+- GM Dex‐VI [GMW 16444]
+- NISSAN 402
+- NISSAN Matic D
+- NISSAN Matic J/Matic K
+- GM 1940773; 19 40 773
+- PORSCHE 000 043 204 41
+- PORSCHE 000 043 205 09
+- PORSCHE 000 043 205 28
+- PORSCHE 999 917 547 00 (A2)
+- GM WS, 88863400 / 88863401
+- PSA Z 000169756
+- Honda/Acura ATF DW‐1, 08200‐9008
+- RENAULT Matic D2
+- Honda/Acura ATF Type 3.0, 08200‐9016‐A
+- RENK Genuine Oil
+- Honda/Acura ATF Type 3.1, 08200‐9017 (USA)
+- SAAB 3309-T-IV
+- Honda/Acura ATF Type 3.1, 08263‐999‐01HE (EU)
+- SSANGYONG DSIH 5M-66
+- Hyundai/Kia ATF SP‐IV
+- SUBARU HP
+- SUBARU K0140Y0700
+- Hyundai/Kia ATF SP‐IV‐M, SP‐IV‐M1
+- SUZUKI 3314
+- SUZUKI 3317
+- LEXUS Type T, T-III, T-IV
+- Hyundai/Kia 040000C90SG
+- TOYOTA Type T, T-III, T-IV
+- AUDI G 055 005
+- Hyundai/Kia SP4‐M1
+- AUDI G 052 025-A2
+- AUDI G 052 055
+- AUDI G 052 162-A1
+- AUDI G 052 162-A2
+- AUDI G 052 990-A2
+- AUDI G 055 025-A2
+- AUDI G US 000 162
+- KIA ATF RED-1K
+- KIA Genuine ATF
+- KIA JWS-3309 T-4
+- KIA UM040 CH20 Red-1
+- KIA SP-II, SP-III
+- Hyundai/Kia SPH‐IV
+- INFINITI 402
+- INFINITI Matic D
+- INFINITI Matic J
+- INFINITI Matic K
+- Hyundai/Kia SP‐IV
+- Hyundai/Kia SP‐IV‐RR
+- Others LT 71141/Shell 3403-M115/LA 2634/Texaco ETL 7045E/8072B/N402
+- Hyundai/Kia WS, spec NWS‐9638
+- ISUZU ATF WSI
+- ISUZU SCS
+- JAGUAR 02JDE 26444
+- JAGUAR Fluid 8432
+- JAMA JASO M315, Class 1‐A‐LV
+- LAND ROVER AW‐1 LR0022460: LV
+- LAND ROVER TYK500050
+- LAND ROVER LR023288/023289
+- MASERATI Oil No. 231603
+- MAZDA ATF FZ
+- Mercedes 236.12
+- Mercedes 236.14
+- Mercedes 236.41
+- MITSUBISHI ATF‐J3
+- MITSUBISHI Dia Queen ATF‐MA1, MZ320775
+- MITSUBISHI Dia Queen ATF‐PA, 4030401
+- MITSUBISHI SP‐IV
+- NISSAN Matic R, 999MP‐MTR00P
+- NISSAN Matic S , 999MP‐MTS00P
+- NISSAN Matic W
+- PORSCHE 000 043 304 00/01
+- PORSCHE 000 043 305 43
+- PORSCHE 000 043 305 54
+- PORSCHE 000 043 306 24
+- PORSCHE 958 300 540 00
+- SAAB 93 165 147
+- SUBARU ATF‐WS
+- SUZUKI Matic S
+- TOYOTA ATF FZ
+- TOYOTA JWS 3324, ATF WS (or NWS9638)
+- VOLVO 31 256 774, 31 256 775 (Volvo 6)
+- VW/Audi G 052 533
+- VW/Audi G 055 005 A2
+- VW/Audi G 055 162 A2 or A6
+- VW/Audi G 055 540 A2
+- VW/Audi G 060 162 A1 / A2 / A6
+- ZF LifeguardFluid 6 (ZF No. S671 090 255)
+- ZF LifeguardFluid 8 (ZF No. S671 090 312)
+- ZF LifeguardFluid 9 (ZF No. AA01.500.001)
+- ZF LifeguardFluid 8 (ZF No. S671.090.281)
+- ZF LifeguardFluid 8 (ZF No. S671.090.310)
+- ZF LifeguardFluid 8 (ZF No. S671.090.311)
+- ZF LifeguardFluid 8 (ZF No. S671.090.313)
+
+## Описание и свойства
+
+Специальное всесезонное трансмиссионное синтетическое масло (ATF) для нового поколения 6 ступенчатых автоматических коробок передач (АКПП) концерна ZF. Обеспечивает бесперебойную работу АКПП, гарантирует минимальный износ, продолжительный срок службы трансмиссий и экономию топлива даже при экстремальных нагрузках. Разработано с учетом специальных требований концерна VW G 055 005.
+Свойства продукта:
+- Маловязкая синтетическая основа высочайшего качества со стабильно высоким индексом вязкости в комбинации с многофункциональным пакетом присадок сохраняет все свои свойства в широком диапазоне температур: обеспечивает хорошие смазочные свойства при низких (-45 °C) температурах зимой и обеспечивает стабильную масляную плёнку при экстремальных нагрузках и температурах летом;
+- Высокотехнологичная комбинация присадок обеспечивает отличные антифрикционные свойства для зубчатых зацеплений и непревзойденные фрикционные свойства для фрикционных элементов, что обеспечивает существенную экономию топлива, плавное без рывков переключение передач и увеличение срока службы всех элементов трансмиссии. Обеспечивает слаженную и плавную работу сцеплений;
+- Предотвращает задир;
+- Обладает повышенной термоокислительной и химической стабильностью и стойкостью к высокотемпературной термической деградации на протяжении всего срока эксплуатации. Это позволяет снизить образование шлама, лака, нагара и других углеродистых отложений, увеличить интервал замены масла и обеспечить долговечность деталей трансмиссии, что снижает затраты на обслуживание техники;
+- За счёт добавления специальных ингибиторов эффективно защищает от коррозии металлические детали из черных и цветных сплавов как в процессе работы, так и в нерабочем состоянии;
+- Эффективно противостоит аэрации, пенообразованию и кавитации, обладает прекрасными охлаждающими свойствами. Имеет низкие потери на испарение;
+- Обеспечивает совместимость со всеми материалами уплотнений, предотвращает их разбухание, затвердевание и усадку, что позволяет снизить затраты на запчасти и предотвращает утечки;
+- Снижает шум.
+Рекомендовано для нового поколения 6-ти ступенчатых коробок передач концерна ZF легковых и коммерческих автомобилей Volkswagen, Audi, Seat, Skoda где требуется соответствие требованиям VW G 055 005 и вышеперечисленным спецификациям европейских производителей.
+Цвет: желто-коричневый.
+Соблюдайте предписания производителя, указанные в руководстве по эксплуатации!
+
+## Фасовки
+
+`MN8212-1`, `MN8212-10`, `MN8212-20`, `MN8212-4`, `MN8212-60`, `MN8212-DR`, `MN8212-IBC`
