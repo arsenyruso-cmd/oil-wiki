@@ -232,6 +232,7 @@ def process_page(task):
             "source_url": url,
             "bytes": len(full_md.encode("utf-8")),
             "fetched_at": fetched_at,
+            "body_md": md_body,
         }
     except Exception as e:
         return {"ok": False, "source_url": url, "path": rel_path, "error": str(e)}
@@ -271,7 +272,8 @@ def main():
     fail_items = [r for r in results if not r["ok"]]
     ok_items.sort(key=lambda x: (x["category"], x["path"]))
 
-    # Save manifest.json
+    # Save manifest.json (lightweight metadata without full body)
+    meta_items = [{k: v for k, v in it.items() if k != "body_md"} for it in ok_items]
     manifest = {
         "generated_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "total_documents": len(ok_items),
@@ -280,9 +282,20 @@ def main():
             "https://oilspecifications.org/sitemap.xml",
             "https://www.api.org/products-and-services/engine-oil/eolcs-categories-and-classifications/oil-categories",
         ],
-        "documents": ok_items,
+        "documents": meta_items,
     }
     (ROOT / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    # Save data/wiki_data.js for zero-server offline HTML dashboard
+    data_dir = ROOT / "data"
+    data_dir.mkdir(parents=True, exist_ok=True)
+    wiki_payload = {
+        "generated_at": manifest["generated_at"],
+        "total_documents": len(ok_items),
+        "documents": ok_items,
+    }
+    js_str = "window.OIL_WIKI_DATA = " + json.dumps(wiki_payload, ensure_ascii=False) + ";\n"
+    (data_dir / "wiki_data.js").write_text(js_str, encoding="utf-8")
 
     # Build INDEX.md
     idx_lines = [

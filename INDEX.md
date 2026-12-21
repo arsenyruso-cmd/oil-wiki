@@ -1,13 +1,13 @@
 # Oil Wiki — Полный индекс выгруженных первоисточников
 
-Всего документов: **83** (обновлено: `2026-12-21T10:11:10Z`).
+Всего документов: **83** (обновлено: `2026-12-21T10:14:49Z`).
 
 
 ## 1. Официальные стандарты (API.org) (1)
 
 | Документ | Первоисточник | Размер |
 |---|---|---|
-| [API Oil Categories | API](./official/api_org_oil_categories.md) | [source](https://www.api.org/products-and-services/engine-oil/eolcs-categories-and-classifications/oil-categories) | 11.9 KB |
+| [API Oil Categories | API](./official/api_org_oil_categories.md) | [source](https://www.api.org/products-and-services/engine-oil/eolcs-categories-and-classifications/oil-categories) | 12.0 KB |
 
 ## 2. Справочник спецификаций (oilspecifications.org/specifications) (17)
 

@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oil Wiki — Справочник моторных и трансмиссионных масел</title>
+  <script src="data/wiki_data.js"></script>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --bg-sidebar: #101622;
+      --bg-card: #151d2c;
+      --bg-hover: #1b2538;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text: #e8eef7;
+      --text-muted: #93a4bc;
+      --text-dim: #667892;
+      --accent: #f5b82e;
+      --accent-soft: rgba(245, 184, 46, 0.15);
+      --blue: #4fc3f7;
+      --green: #34d399;
+      --mark-bg: rgba(245, 184, 46, 0.32);
+      --table-stripe: rgba(255, 255, 255, 0.03);
+    }
+
+    body.light {
+      --bg: #f6f8fb;
+      --bg-sidebar: #ffffff;
+      --bg-card: #ffffff;
+      --bg-hover: #eef2f7;
+      --border: #dfe5ee;
+      --border-strong: #c5d0df;
+      --text: #141c27;
+      --text-muted: #4b5a70;
+      --text-dim: #7a8aa0;
+      --accent: #c98600;
+      --accent-soft: rgba(201, 134, 0, 0.12);
+      --blue: #0277bd;
+      --green: #059669;
+      --mark-bg: #fde68a;
+      --table-stripe: #f8fafc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 360px minmax(0, 1fr);
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .brand-bar {
+      padding: 16px 18px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-title span { color: var(--accent); }
+
+    .brand-meta {
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    .icon-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .icon-btn:hover { border-color: var(--accent); }
+
+    .search-box {
+      padding: 12px 14px 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-inp {
+      width: 100%;
+      padding: 10px 34px 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+    .search-inp:focus { border-color: var(--accent); }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      background: none;
+      border: none;
+      color: var(--text-dim);
+      font-size: 16px;
+      cursor: pointer;
+      display: none;
+      padding: 2px 6px;
+    }
+    .search-clear.show { display: block; }
+
+    .cat-tabs {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      padding: 4px 9px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+    .pill:hover { border-color: var(--border-strong); color: var(--text); }
+    .pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .quick-tags {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .tag-btn {
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--blue);
+      cursor: pointer;
+    }
+    .tag-btn:hover { border-color: var(--blue); }
+
+    .results-info {
+      padding: 7px 16px;
+      font-size: 11.5px;
+      color: var(--text-dim);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .doc-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px;
+    }
+
+    .doc-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 10px 11px;
+      margin-bottom: 4px;
+      cursor: pointer;
+      color: var(--text);
+      transition: background 0.12s, border-color 0.12s;
+      display: block;
+    }
+    .doc-item:hover { background: var(--bg-hover); }
+    .doc-item.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .doc-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+    .badge-official { background: rgba(52, 211, 153, 0.16); color: var(--green); }
+    .badge-specifications { background: var(--accent-soft); color: var(--accent); }
+    .badge-articles { background: rgba(79, 195, 247, 0.14); color: var(--blue); }
+
+    .doc-item-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .doc-item-snippet {
+      margin-top: 5px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.38;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* ── MAIN READER ── */
+    .main {
+      height: 100vh;
+      overflow-y: auto;
+      padding: 28px 42px 64px;
+    }
+
+    .reader-inner {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .doc-header {
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .doc-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .doc-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    .doc-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text);
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .action-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .doc-h1 {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .toc-bar {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .toc-link {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+    .toc-link:hover { border-color: var(--blue); color: var(--blue); }
+
+    /* Markdown Typography */
+    .md-body h1 { display: none; }
+    .md-body h2 {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 28px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: var(--accent);
+    }
+    .md-body h3 {
+      font-size: 16.5px;
+      font-weight: 700;
+      margin: 20px 0 8px;
+      color: var(--blue);
+    }
+    .md-body h4 {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 16px 0 6px;
+    }
+    .md-body p {
+      margin: 10px 0;
+      font-size: 15px;
+      color: var(--text);
+    }
+    .md-body ul {
+      margin: 10px 0 12px 22px;
+    }
+    .md-body li {
+      margin: 5px 0;
+      font-size: 14.5px;
+    }
+    .md-body strong {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 16px 0;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .md-body table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    .md-body th {
+      text-align: left;
+      padding: 10px 12px;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-strong);
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .md-body td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .md-body tr:nth-child(even) td {
+      background: var(--table-stripe);
+    }
+
+    mark {
+      background: var(--mark-bg);
+      color: inherit;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    @media (max-width: 900px) {
+      .app { grid-template-columns: 1fr; height: auto; overflow: visible; }
+      .sidebar { height: auto; max-height: 50vh; }
+      .main { height: auto; padding: 20px 16px 40px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand-bar">
+        <div>
+          <div class="brand-title"><span>OIL</span> WIKI</div>
+          <div id="brand-meta" class="brand-meta">Загрузка базы...</div>
+        </div>
+        <button id="btn-theme" class="icon-btn" title="Переключить тему">☀️ / 🌙</button>
+      </div>
+
+      <div class="search-box">
+        <div class="search-wrap">
+          <input id="search-inp" class="search-inp" type="text" placeholder="Поиск: ACEA C3, 504 00, GL-5, CVT, HTHS... (/)" autocomplete="off" />
+          <button id="search-clear" class="search-clear" title="Очистить">×</button>
+        </div>
+
+        <div class="cat-tabs" id="cat-tabs">
+          <button class="pill active" data-cat="all">Все</button>
+          <button class="pill" data-cat="official">API.org</button>
+          <button class="pill" data-cat="specifications">Спецификации</button>
+          <button class="pill" data-cat="articles">Статьи</button>
+        </div>
+
+        <div class="quick-tags">
+          <button class="tag-btn" data-q="ACEA">ACEA</button>
+          <button class="tag-btn" data-q="API SP">API SP/SQ</button>
+          <button class="tag-btn" data-q="GL-4">GL-4/GL-5</button>
+          <button class="tag-btn" data-q="ATF">ATF</button>
+          <button class="tag-btn" data-q="CVT">CVT</button>
+          <button class="tag-btn" data-q="JASO">JASO</button>
+          <button class="tag-btn" data-q="VW">VW</button>
+          <button class="tag-btn" data-q="MB 229">MB 229</button>
+          <button class="tag-btn" data-q="BMW">BMW</button>
+          <button class="tag-btn" data-q="HTHS">HTHS</button>
+          <button class="tag-btn" data-q="LSPI">LSPI</button>
+        </div>
+      </div>
+
+      <div class="results-info">
+        <span id="results-count">0 документов</span>
+        <span>Нажмите / для поиска</span>
+      </div>
+
+      <div id="doc-list" class="doc-list"></div>
+    </aside>
+
+    <!-- MAIN READER -->
+    <main id="main-scroll" class="main">
+      <div id="reader-inner" class="reader-inner"></div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const DATA = window.OIL_WIKI_DATA || { documents: [], generated_at: '' };
+      const DOCS = DATA.documents || [];
+
+      let activeCat = 'all';
+      let query = '';
+      let activePath = DOCS[0] ? DOCS[0].path : null;
+
+      const searchInp = document.getElementById('search-inp');
+      const searchClear = document.getElementById('search-clear');
+      const docListEl = document.getElementById('doc-list');
+      const resultsCountEl = document.getElementById('results-count');
+      const readerEl = document.getElementById('reader-inner');
+      const mainScroll = document.getElementById('main-scroll');
+
+      document.getElementById('brand-meta').textContent =
+        `${DOCS.length} первоисточников • ${(DATA.generated_at || '').slice(0, 10)}`;
+
+      // Theme persistence
+      if (localStorage.getItem('oil_wiki_theme') === 'light') {
+        document.body.classList.add('light');
+      }
+      document.getElementById('btn-theme').addEventListener('click', () => {
+        document.body.classList.toggle('light');
+        localStorage.setItem('oil_wiki_theme', document.body.classList.contains('light') ? 'light' : 'dark');
+      });
+
+      function esc(s) {
+        return String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function escapeRegex(s) {
+        return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+
+      function highlightHtml(htmlText, q) {
+        if (!q || q.length < 2) return htmlText;
+        const terms = q.trim().split(/\s+/).filter(t => t.length >= 2);
+        if (!terms.length) return htmlText;
+        const re = new RegExp(`(${terms.map(escapeRegex).join('|')})`, 'gi');
+        // Replace only text outside HTML tags
+        return htmlText.replace(/(<[^>]+>)|([^<]+)/g, (m, tag, txt) => {
+          if (tag) return tag;
+          return txt.replace(re, '<mark>$1</mark>');
+        });
+      }
+
+      function extractSnippet(doc, q) {
+        if (!q) return '';
+        const body = doc.body_md || '';
+        const lower = body.toLowerCase();
+        const terms = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        let pos = -1;
+        for (const t of terms) {
+          pos = lower.indexOf(t);
+          if (pos !== -1) break;
+        }
+        if (pos === -1) return '';
+        const start = Math.max(0, pos - 55);
+        const end = Math.min(body.length, pos + 130);
+        let snip = body.slice(start, end).replace(/[#|*`]/g, ' ').replace(/\s+/g, ' ').trim();
+        if (start > 0) snip = '…' + snip;
+        if (end < body.length) snip += '…';
+        return highlightHtml(esc(snip), q);
+      }
+
+      function renderInline(text) {
+        let out = esc(text);
+        out = out.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+        return out;
+      }
+
+      function mdToHtml(md) {
+        const lines = (md || '').split(/\r?\n/);
+        const out = [];
+        const toc = [];
+        let inUl = false;
+        let inTable = false;
+        let tableRows = [];
+
+        function flushUl() {
+          if (inUl) { out.push('</ul>'); inUl = false; }
+        }
+        function flushTable() {
+          if (!inTable) return;
+          if (tableRows.length >= 2) {
+            const head = tableRows[0];
+            const body = tableRows.slice(2);
+            let t = '<div class="table-wrap"><table><thead><tr>';
+            head.forEach(c => { t += `<th>${renderInline(c)}</th>`; });
+            t += '</tr></thead><tbody>';
+            body.forEach(r => {
+              t += '<tr>';
+              r.forEach(c => { t += `<td>${renderInline(c)}</td>`; });
+              t += '</tr>';
+            });
+            t += '</tbody></table></div>';
+            out.push(t);
+          }
+          tableRows = [];
+          inTable = false;
+        }
+
+        for (let i = 0; i < lines.length; i++) {
+          const line = lines[i].trim();
+          if (!line) {
+            flushUl();
+            flushTable();
+            continue;
+          }
+
+          if (line.startsWith('|') && line.endsWith('|')) {
+            flushUl();
+            inTable = true;
+            const cells = line.slice(1, -1).split('|').map(c => c.trim().replace(/\\\|/g, '|'));
+            tableRows.push(cells);
+            continue;
+          } else {
+            flushTable();
+          }
+
+          const hm = line.match(/^(#{1,4})\s+(.*)$/);
+          if (hm) {
+            flushUl();
+            const lvl = hm[1].length;
+            const txt = hm[2].trim();
+            const id = 'sec-' + toc.length;
+            if (lvl === 2) toc.push({ id, txt });
+            out.push(`<h${lvl} id="${id}">${renderInline(txt)}</h${lvl}>`);
+            continue;
+          }
+
+          const lm = line.match(/^-\s+(.*)$/);
+          if (lm) {
+            if (!inUl) { out.push('<ul>'); inUl = true; }
+            out.push(`<li>${renderInline(lm[1])}</li>`);
+            continue;
+          }
+
+          flushUl();
+          out.push(`<p>${renderInline(line)}</p>`);
+        }
+
+        flushUl();
+        flushTable();
+        return { html: out.join('\n'), toc };
+      }
+
+      function scoreDoc(doc, terms) {
+        if (!terms.length) return 1;
+        const titleL = (doc.title || '').toLowerCase();
+        const pathL = (doc.path || '').toLowerCase();
+        const bodyL = (doc.body_md || '').toLowerCase();
+        let score = 0;
+        for (const t of terms) {
+          const inTitle = titleL.includes(t);
+          const inPath = pathL.includes(t);
+          const inBody = bodyL.includes(t);
+          if (!inTitle && !inPath && !inBody) return 0;
+          if (inTitle) score += 10;
+          if (inPath) score += 5;
+          if (inBody) score += 2;
+        }
+        return score;
+      }
+
+      function getFilteredDocs() {
+        const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        return DOCS
+          .filter(d => activeCat === 'all' || d.category === activeCat)
+          .map(d => ({ doc: d, score: scoreDoc(d, terms) }))
+          .filter(x => x.score > 0)
+          .sort((a, b) => b.score - a.score || a.doc.title.localeCompare(b.doc.title))
+          .map(x => x.doc);
+      }
+
+      function badgeLabel(cat) {
+        if (cat === 'official') return ['API.org', 'badge-official'];
+        if (cat === 'specifications') return ['Spec', 'badge-specifications'];
+        return ['Article', 'badge-articles'];
+      }
+
+      function renderList() {
+        const filtered = getFilteredDocs();
+        resultsCountEl.textContent = `Найдено: ${filtered.length} из ${DOCS.length}`;
+
+        if (!filtered.some(d => d.path === activePath) && filtered.length > 0) {
+          activePath = filtered[0].path;
+        }
+
+        docListEl.innerHTML = filtered.map(d => {
+          const [bTxt, bCls] = badgeLabel(d.category);
+          const isActive = d.path === activePath ? 'active' : '';
+          const snip = extractSnippet(d, query);
+          return `
+            <button class="doc-item ${isActive}" data-path="${esc(d.path)}">
+              <div class="doc-item-top">
+                <span class="badge ${bCls}">${bTxt}</span>
+                <span style="font-size:11px;color:var(--text-dim)">${(d.bytes / 1024).toFixed(1)} KB</span>
+              </div>
+              <div class="doc-item-title">${highlightHtml(esc(d.title), query)}</div>
+              ${snip ? `<div class="doc-item-snippet">${snip}</div>` : ''}
+            </button>
+          `;
+        }).join('') || `<div style="padding:20px;color:var(--text-dim);font-size:13px;">Ничего не найдено по запросу «${esc(query)}»</div>`;
+
+        docListEl.querySelectorAll('.doc-item').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activePath = btn.dataset.path;
+            renderList();
+            renderReader();
+            mainScroll.scrollTop = 0;
+          });
+        });
+      }
+
+      function renderReader() {
+        const doc = DOCS.find(d => d.path === activePath);
+        if (!doc) {
+          readerEl.innerHTML = '<p style="color:var(--text-dim)">Выберите документ слева.</p>';
+          return;
+        }
+        const [bTxt, bCls] = badgeLabel(doc.category);
+        const { html, toc } = mdToHtml(doc.body_md);
+        const highlighted = highlightHtml(html, query);
+
+        const tocHtml = toc.length > 1
+          ? `<div class="toc-bar">${toc.map(t => `<a class="toc-link" href="#${t.id}">${esc(t.txt)}</a>`).join('')}</div>`
+          : '';
+
+        readerEl.innerHTML = `
+          <header class="doc-header">
+            <div class="doc-meta-row">
+              <div class="doc-meta-left">
+                <span class="badge ${bCls}">${bTxt}</span>
+                <span>Файл: <code>${esc(doc.path)}</code></span>
+                <span>Выгружено: ${esc(doc.fetched_at)}</span>
+              </div>
+              <div class="doc-actions">
+                <button id="btn-copy-md" class="action-btn">📋 Копировать Markdown</button>
+                <a class="action-btn" href="${esc(doc.source_url)}" target="_blank" rel="noopener">↗ Первоисточник</a>
+              </div>
+            </div>
+            <h1 class="doc-h1">${highlightHtml(esc(doc.title), query)}</h1>
+            ${tocHtml}
+          </header>
+          <article class="md-body">${highlighted}</article>
+        `;
+
+        document.getElementById('btn-copy-md').addEventListener('click', async (e) => {
+          const btn = e.currentTarget;
+          const payload = `# ${doc.title}\nSource: ${doc.source_url}\n\n${doc.body_md}`;
+          try {
+            await navigator.clipboard.writeText(payload);
+            btn.textContent = '✓ Скопировано!';
+            setTimeout(() => { btn.textContent = '📋 Копировать Markdown'; }, 1800);
+          } catch {
+            btn.textContent = 'Ошибка копирования';
+          }
+        });
+      }
+
+      // Events
+      searchInp.addEventListener('input', () => {
+        query = searchInp.value;
+        searchClear.classList.toggle('show', query.length > 0);
+        renderList();
+        renderReader();
+      });
+
+      searchClear.addEventListener('click', () => {
+        query = '';
+        searchInp.value = '';
+        searchClear.classList.remove('show');
+        renderList();
+        renderReader();
+        searchInp.focus();
+      });
+
+      document.querySelectorAll('#cat-tabs .pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.dataset.cat;
+          document.querySelectorAll('#cat-tabs .pill').forEach(b => b.classList.toggle('active', b === btn));
+          renderList();
+          renderReader();
+        });
+      });
+
+      document.querySelectorAll('.tag-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          query = btn.dataset.q;
+          searchInp.value = query;
+          searchClear.classList.add('show');
+          renderList();
+          renderReader();
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === '/' && document.activeElement !== searchInp) {
+          e.preventDefault();
+          searchInp.focus();
+          searchInp.select();
+        } else if (e.key === 'Escape' && document.activeElement === searchInp) {
+          searchClear.click();
+        }
+      });
+
+      renderList();
+      renderReader();
+    })();
+  </script>
+</body>
+</html>

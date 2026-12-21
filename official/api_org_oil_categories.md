@@ -5,6 +5,15 @@ source_url: https://www.api.org/products-and-services/engine-oil/eolcs-categorie
 fetched_at: 2026-12-21
 ---
 
+API Oil Categories | API | American Petroleum Institute | API Skip to main content
+
+- About
+- Membership
+- Events
+- Webstore
+- API Portal
+- Contact
+
 # API Oil Categories | API
 
 The current and previous API Service Categories are summarized in convenient charts. Vehicle owners should refer to their owner's manuals before consulting these charts. Oils may have more than one performance level. For automotive gasoline engines, the latest engine oil service category includes the performance properties of each earlier category. If an automotive owner's manual calls for an API SN oil, an API SP oil will provide full protection. For diesel engines, the latest category usually - but not always - includes the performance properties of an earlier category.
