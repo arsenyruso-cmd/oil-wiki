@@ -36,10 +36,19 @@ oil-wiki/
 └── README.md
 ```
 
+## CLI-поиск для AI-агентов
+
+```powershell
+python scripts/query.py --brand ZIC --q 0W-20 "API SP"
+python scripts/query.py --brand MANNOL --q 5W-30 "504"
+python scripts/query.py --show brands/zic/zic-top-es-0w-20.md
+```
+
 ## Обновление базы
 
 Каждый документ содержит YAML frontmatter с точным `source_url` и датой выгрузки `fetched_at`. Чтобы обновить зеркало из интернета:
 
 ```powershell
 python scripts/sync_oil_wiki.py
+python scripts/sync_brands.py
 ```
