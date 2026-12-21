@@ -1,0 +1,758 @@
+{
+  "generated_at": "2026-12-21T10:11:10Z",
+  "total_documents": 83,
+  "failed": 0,
+  "sources": [
+    "https://oilspecifications.org/sitemap.xml",
+    "https://www.api.org/products-and-services/engine-oil/eolcs-categories-and-classifications/oil-categories"
+  ],
+  "documents": [
+    {
+      "ok": true,
+      "title": "10+1 tips to prepare your car for the winter",
+      "category": "articles",
+      "path": "articles/10-plus-1-tips-to-prepare-your-car-for-the-winter.md",
+      "source_url": "https://oilspecifications.org/articles/10-plus-1-tips-to-prepare-your-car-for-the-winter",
+      "bytes": 5501,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "API CK-4 and FA-4 Specifications in a Nutshell",
+      "category": "articles",
+      "path": "articles/about-api-ck4-fa4.md",
+      "source_url": "https://oilspecifications.org/articles/about-api-ck4-fa4",
+      "bytes": 3501,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "About Oil Drain Intervals",
+      "category": "articles",
+      "path": "articles/about-oil-drain-intervals.md",
+      "source_url": "https://oilspecifications.org/articles/about-oil-drain-intervals",
+      "bytes": 5073,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "ACEA A3/B4, A5/B5 and A7/B7 Engine Oils Explained",
+      "category": "articles",
+      "path": "articles/acea-a3b4-a5b5-and-a7b7-engine-oils-explained.md",
+      "source_url": "https://oilspecifications.org/articles/acea-a3b4-a5b5-and-a7b7-engine-oils-explained",
+      "bytes": 9725,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "ACEA C2, C3, C4, C5, C6 and C7 Engine Oils Explained",
+      "category": "articles",
+      "path": "articles/acea-c2-c3-c4-c5-c6-and-c7-engine-oils-explained.md",
+      "source_url": "https://oilspecifications.org/articles/acea-c2-c3-c4-c5-c6-and-c7-engine-oils-explained",
+      "bytes": 9713,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "ACEA Engine-Oil Claims Explained: Why a Sequence Is Not a Vehicle Approval",
+      "category": "articles",
+      "path": "articles/acea-engine-oil-claims-explained-why-a-sequence-is-not-a-vehicle-approval.md",
+      "source_url": "https://oilspecifications.org/articles/acea-engine-oil-claims-explained-why-a-sequence-is-not-a-vehicle-approval",
+      "bytes": 9812,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "ACEA F01 Heavy-Duty Diesel Engine Oil Explained",
+      "category": "articles",
+      "path": "articles/acea-f01-heavy-duty-diesel-engine-oil-explained.md",
+      "source_url": "https://oilspecifications.org/articles/acea-f01-heavy-duty-diesel-engine-oil-explained",
+      "bytes": 8923,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "ACEA 2016: Good Bye A1/B1, Welcome C5",
+      "category": "articles",
+      "path": "articles/acea-good-bye-a1-b1-welcome-c5.md",
+      "source_url": "https://oilspecifications.org/articles/acea-good-bye-a1-b1-welcome-c5",
+      "bytes": 3983,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "Allison TES 668, TES 295 and TES 389 Fluids Explained",
+      "category": "articles",
+      "path": "articles/allison-tes-668-tes-295-and-tes-389-fluids-explained.md",
+      "source_url": "https://oilspecifications.org/articles/allison-tes-668-tes-295-and-tes-389-fluids-explained",
+      "bytes": 10675,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "API GL-4 and GL-5 Explained: Why a Gear-Oil Label Is Not a Universal Approval",
+      "category": "articles",
+      "path": "articles/api-gl-4-and-gl-5-explained-why-a-gear-oil-label-is-not-a-universal-approval.md",
+      "source_url": "https://oilspecifications.org/articles/api-gl-4-and-gl-5-explained-why-a-gear-oil-label-is-not-a-universal-approval",
+      "bytes": 9733,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "API SN Engine Oil Category",
+      "category": "articles",
+      "path": "articles/api-sn.md",
+      "source_url": "https://oilspecifications.org/articles/api-sn",
+      "bytes": 4114,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "API SP Engine Oil Category",
+      "category": "articles",
+      "path": "articles/api-sp.md",
+      "source_url": "https://oilspecifications.org/articles/api-sp",
+      "bytes": 6429,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "API SQ and ILSAC GF-7 Explained: What the New Gasoline Oil Standards Mean",
+      "category": "articles",
+      "path": "articles/api-sq-and-ilsac-gf-7-explained-what-the-new-gasoline-oil-standards-mean.md",
+      "source_url": "https://oilspecifications.org/articles/api-sq-and-ilsac-gf-7-explained-what-the-new-gasoline-oil-standards-mean",
+      "bytes": 9677,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "API TC Two-Stroke Oil: What This Legacy Label Means",
+      "category": "articles",
+      "path": "articles/api-tc-two-stroke-oil-what-this-legacy-label-means.md",
+      "source_url": "https://oilspecifications.org/articles/api-tc-two-stroke-oil-what-this-legacy-label-means",
+      "bytes": 9470,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "ASTM D3306, D4985 and D6210 Coolant Standards Explained",
+      "category": "articles",
+      "path": "articles/astm-d3306-d4985-and-d6210-coolant-standards-explained.md",
+      "source_url": "https://oilspecifications.org/articles/astm-d3306-d4985-and-d6210-coolant-standards-explained",
+      "bytes": 11183,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "Automatic Transmission Fluid Specifications Explained: Why “Universal ATF” Needs Verification",
+      "category": "articles",
+      "path": "articles/automatic-transmission-fluid-specifications-explained-why-universal-atf-needs-verification.md",
+      "source_url": "https://oilspecifications.org/articles/automatic-transmission-fluid-specifications-explained-why-universal-atf-needs-verification",
+      "bytes": 9575,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "BMW Motor Oil Specifications Explained: LL-22 FE++, LL-19 FE and More",
+      "category": "articles",
+      "path": "articles/bmw-motor-oil-specifications-explained.md",
+      "source_url": "https://oilspecifications.org/articles/bmw-motor-oil-specifications-explained",
+      "bytes": 10632,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "Chrysler MS-6395 Engine-Oil Requirement Explained",
+      "category": "articles",
+      "path": "articles/chrysler-ms-6395-engine-oil-requirement-explained.md",
+      "source_url": "https://oilspecifications.org/articles/chrysler-ms-6395-engine-oil-requirement-explained",
+      "bytes": 8809,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "Cummins CES 20086, 20087 and 20092 Oils Explained",
+      "category": "articles",
+      "path": "articles/cummins-ces-20086-20087-and-20092-oils-explained.md",
+      "source_url": "https://oilspecifications.org/articles/cummins-ces-20086-20087-and-20092-oils-explained",
+      "bytes": 9477,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "DEXRON VI, HP and ULV Transmission Fluids Explained",
+      "category": "articles",
+      "path": "articles/dexron-vi-hp-and-ulv-transmission-fluids-explained.md",
+      "source_url": "https://oilspecifications.org/articles/dexron-vi-hp-and-ulv-transmission-fluids-explained",
+      "bytes": 9051,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "Differences Between Passenger Car Motor Oils and Heavy-Duty Motor Oils",
+      "category": "articles",
+      "path": "articles/differences-between-passenger-car-motor-oils-and-heavy-duty-motor-oils.md",
+      "source_url": "https://oilspecifications.org/articles/differences-between-passenger-car-motor-oils-and-heavy-duty-motor-oils",
+      "bytes": 5987,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "DOT 3, DOT 4, DOT 5 and DOT 5.1 Brake Fluids Explained",
+      "category": "articles",
+      "path": "articles/dot-3-dot-4-dot-5-and-dot-51-brake-fluids-explained.md",
+      "source_url": "https://oilspecifications.org/articles/dot-3-dot-4-dot-5-and-dot-51-brake-fluids-explained",
+      "bytes": 10004,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "Ford MERCON ULV, LV and SP Transmission Fluids Explained",
+      "category": "articles",
+      "path": "articles/ford-mercon-ulv-lv-and-sp-transmission-fluids-explained.md",
+      "source_url": "https://oilspecifications.org/articles/ford-mercon-ulv-lv-and-sp-transmission-fluids-explained",
+      "bytes": 9974,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "Ford WSS Engine-Oil Specifications Explained: 945-B1, 961-A1, 962-A1 and 971-A1",
+      "category": "articles",
+      "path": "articles/ford-wss-engine-oil-specifications-explained-945-b1-961-a1-962-a1-and-971-a1.md",
+      "source_url": "https://oilspecifications.org/articles/ford-wss-engine-oil-specifications-explained-945-b1-961-a1-962-a1-and-971-a1",
+      "bytes": 10138,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "The most recent GM motor oil specification: Dexos 1 Gen 3",
+      "category": "articles",
+      "path": "articles/gm-dexos-1-gen-3.md",
+      "source_url": "https://oilspecifications.org/articles/gm-dexos-1-gen-3",
+      "bytes": 5080,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "GM dexosD Diesel Engine-Oil Requirement Explained",
+      "category": "articles",
+      "path": "articles/gm-dexosd-diesel-engine-oil-requirement-explained.md",
+      "source_url": "https://oilspecifications.org/articles/gm-dexosd-diesel-engine-oil-requirement-explained",
+      "bytes": 9583,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "Honda ATF DW-1 and HCF-2 Transmission Fluids Explained",
+      "category": "articles",
+      "path": "articles/honda-atf-dw-1-and-hcf-2-transmission-fluids-explained.md",
+      "source_url": "https://oilspecifications.org/articles/honda-atf-dw-1-and-hcf-2-transmission-fluids-explained",
+      "bytes": 9275,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "Hyundai and Kia SP-III, SP-IV, SP-IV-RR and SP4-M ATF Explained",
+      "category": "articles",
+      "path": "articles/hyundai-and-kia-sp-iii-sp-iv-sp-iv-rr-and-sp4-m-atf-explained.md",
+      "source_url": "https://oilspecifications.org/articles/hyundai-and-kia-sp-iii-sp-iv-sp-iv-rr-and-sp4-m-atf-explained",
+      "bytes": 9683,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "Introducing the ACEA A7/B7 and C6 Specifications",
+      "category": "articles",
+      "path": "articles/introducing-acea-a7b7-c6.md",
+      "source_url": "https://oilspecifications.org/articles/introducing-acea-a7b7-c6",
+      "bytes": 5535,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "Introducing the ACEA E8 and E11 Specifications",
+      "category": "articles",
+      "path": "articles/introducing-acea-e8-e11.md",
+      "source_url": "https://oilspecifications.org/articles/introducing-acea-e8-e11",
+      "bytes": 5577,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "Introducing the SAE 8 and SAE 12 Viscosity Grades",
+      "category": "articles",
+      "path": "articles/introducing-the-sae-8-and-sae-12-viscosity-grades.md",
+      "source_url": "https://oilspecifications.org/articles/introducing-the-sae-8-and-sae-12-viscosity-grades",
+      "bytes": 4339,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "Is Adding a 2T Oil to Diesel Fuel to Protect the Fuel Injectors a Good or a Bad Idea?",
+      "category": "articles",
+      "path": "articles/is-adding-a-2t-oil-to-diesel-fuel-a-good-or-a-bad-idea.md",
+      "source_url": "https://oilspecifications.org/articles/is-adding-a-2t-oil-to-diesel-fuel-a-good-or-a-bad-idea",
+      "bytes": 4550,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "ISO EGB, EGC and EGD Two-Stroke Oil Standards Explained",
+      "category": "articles",
+      "path": "articles/iso-egb-egc-and-egd-two-stroke-oil-standards-explained.md",
+      "source_url": "https://oilspecifications.org/articles/iso-egb-egc-and-egd-two-stroke-oil-standards-explained",
+      "bytes": 8923,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "JASO DH-2, DL-1 and DL-2 Diesel Oils Explained",
+      "category": "articles",
+      "path": "articles/jaso-dh-2-dl-1-and-dl-2-diesel-oils-explained.md",
+      "source_url": "https://oilspecifications.org/articles/jaso-dh-2-dl-1-and-dl-2-diesel-oils-explained",
+      "bytes": 9651,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "JASO FB, FC and FD Two-Stroke Oil Standards Explained",
+      "category": "articles",
+      "path": "articles/jaso-fb-fc-and-fd-two-stroke-oil-standards-explained.md",
+      "source_url": "https://oilspecifications.org/articles/jaso-fb-fc-and-fd-two-stroke-oil-standards-explained",
+      "bytes": 9831,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "JASO GLV-1 and GLV-2 Engine-Oil Standards Explained",
+      "category": "articles",
+      "path": "articles/jaso-glv-1-and-glv-2-engine-oil-standards-explained.md",
+      "source_url": "https://oilspecifications.org/articles/jaso-glv-1-and-glv-2-engine-oil-standards-explained",
+      "bytes": 8737,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "JASO MA and JASO MB classifications",
+      "category": "articles",
+      "path": "articles/jaso-ma-jaso-mb.md",
+      "source_url": "https://oilspecifications.org/articles/jaso-ma-jaso-mb",
+      "bytes": 4444,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "Licensed, Approved or Suitable? How to Read Engine-Oil Claims",
+      "category": "articles",
+      "path": "articles/licensed-approved-or-suitable-how-to-read-engine-oil-claims.md",
+      "source_url": "https://oilspecifications.org/articles/licensed-approved-or-suitable-how-to-read-engine-oil-claims",
+      "bytes": 8938,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "Lubrication glossary",
+      "category": "articles",
+      "path": "articles/lubrication-glossary.md",
+      "source_url": "https://oilspecifications.org/articles/lubrication-glossary",
+      "bytes": 7776,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "Mercedes-Benz 235.0, 235.7 and 235.74 Gear Oils Explained",
+      "category": "articles",
+      "path": "articles/mercedes-benz-2350-2357-and-23574-gear-oils-explained.md",
+      "source_url": "https://oilspecifications.org/articles/mercedes-benz-2350-2357-and-23574-gear-oils-explained",
+      "bytes": 9776,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "Mercedes-Benz ATF 236.14, 236.15 and 236.17 Explained",
+      "category": "articles",
+      "path": "articles/mercedes-benz-atf-23614-23615-and-23617-explained.md",
+      "source_url": "https://oilspecifications.org/articles/mercedes-benz-atf-23614-23615-and-23617-explained",
+      "bytes": 9355,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "Mercedes-Benz MB 229 Oil Approvals Explained: 229.5, 229.51, 229.52, 229.71 and 229.72",
+      "category": "articles",
+      "path": "articles/mercedes-benz-mb-229-oil-approvals-explained-2295-22951-22952-22971-and-22972.md",
+      "source_url": "https://oilspecifications.org/articles/mercedes-benz-mb-229-oil-approvals-explained-2295-22951-22952-22971-and-22972",
+      "bytes": 9642,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "Modern Engine Technologies and Their Impact on Motor Oils",
+      "category": "articles",
+      "path": "articles/modern-engine-technologies-and-their-impact-on-motor-oils.md",
+      "source_url": "https://oilspecifications.org/articles/modern-engine-technologies-and-their-impact-on-motor-oils",
+      "bytes": 7351,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "Mopar ATF+4, CVTF+4 and 8 & 9 Speed ATF Explained",
+      "category": "articles",
+      "path": "articles/mopar-atf4-cvtf4-and-8-9-speed-atf-explained.md",
+      "source_url": "https://oilspecifications.org/articles/mopar-atf4-cvtf4-and-8-9-speed-atf-explained",
+      "bytes": 9489,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "New Gear Oil Viscosity Grades: SAE 65, 70 and 75",
+      "category": "articles",
+      "path": "articles/new-gear-oil-viscosity-grades-65-70-75.md",
+      "source_url": "https://oilspecifications.org/articles/new-gear-oil-viscosity-grades-65-70-75",
+      "bytes": 3095,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "New Mercedes Heavy Duty Specifications",
+      "category": "articles",
+      "path": "articles/new-mercedes-heavy-duty-specifications.md",
+      "source_url": "https://oilspecifications.org/articles/new-mercedes-heavy-duty-specifications",
+      "bytes": 7611,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "Nissan Matic S, NS-2 and NS-3 Transmission Fluids Explained",
+      "category": "articles",
+      "path": "articles/nissan-matic-s-ns-2-and-ns-3-transmission-fluids-explained.md",
+      "source_url": "https://oilspecifications.org/articles/nissan-matic-s-ns-2-and-ns-3-transmission-fluids-explained",
+      "bytes": 10161,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "NMMA TC-W3, FC-W and FC-W Catalyst Compatible Explained",
+      "category": "articles",
+      "path": "articles/nmma-tc-w3-fc-w-and-fc-w-catalyst-compatible-explained.md",
+      "source_url": "https://oilspecifications.org/articles/nmma-tc-w3-fc-w-and-fc-w-catalyst-compatible-explained",
+      "bytes": 9234,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "Porsche A40, C20, C30, C40 and C40 GT Engine-Oil Approvals Explained",
+      "category": "articles",
+      "path": "articles/porsche-a40-c20-c30-c40-and-c40-gt-engine-oil-approvals-explained.md",
+      "source_url": "https://oilspecifications.org/articles/porsche-a40-c20-c30-c40-and-c40-gt-engine-oil-approvals-explained",
+      "bytes": 9443,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "PSA and Stellantis Engine Oil Specifications Explained: B71 2290, B71 2297, B71 2312 and FPW9.55535/03",
+      "category": "articles",
+      "path": "articles/psa-and-stellantis-engine-oil-specifications-explained-b71-2290-b71-2297-b71-2312-and-fpw95553503.md",
+      "source_url": "https://oilspecifications.org/articles/psa-and-stellantis-engine-oil-specifications-explained-b71-2290-b71-2297-b71-2312-and-fpw95553503",
+      "bytes": 9583,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "Renault RN Engine-Oil Specifications Explained: RN0700, RN0710, RN0720, RN17 and RN17 FE",
+      "category": "articles",
+      "path": "articles/renault-rn-engine-oil-specifications-explained-rn0700-rn0710-rn0720-rn17-and-rn17-fe.md",
+      "source_url": "https://oilspecifications.org/articles/renault-rn-engine-oil-specifications-explained-rn0700-rn0710-rn0720-rn17-and-rn17-fe",
+      "bytes": 10104,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "The SAE 16 Viscosity Grade",
+      "category": "articles",
+      "path": "articles/sae-16-viscosity-grade.md",
+      "source_url": "https://oilspecifications.org/articles/sae-16-viscosity-grade",
+      "bytes": 4233,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "SAE J2360 Gear Lubricants Explained",
+      "category": "articles",
+      "path": "articles/sae-j2360-gear-lubricants-explained.md",
+      "source_url": "https://oilspecifications.org/articles/sae-j2360-gear-lubricants-explained",
+      "bytes": 9605,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "Subaru CVTF-II, CVTF III, High Torque CVTF and CVTF-LV Explained",
+      "category": "articles",
+      "path": "articles/subaru-cvtf-ii-cvtf-iii-high-torque-cvtf-and-cvtf-lv-explained.md",
+      "source_url": "https://oilspecifications.org/articles/subaru-cvtf-ii-cvtf-iii-high-torque-cvtf-and-cvtf-lv-explained",
+      "bytes": 9965,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "The Essential Role and Crucial Properties of Brake Fluid",
+      "category": "articles",
+      "path": "articles/the-essential-role-and-crucial-properties-of-brake-fluid.md",
+      "source_url": "https://oilspecifications.org/articles/the-essential-role-and-crucial-properties-of-brake-fluid",
+      "bytes": 6018,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "10 Things You (Probably) Didn’t Know About Oils",
+      "category": "articles",
+      "path": "articles/things-you-didnt-know-about-oils.md",
+      "source_url": "https://oilspecifications.org/articles/things-you-didnt-know-about-oils",
+      "bytes": 10603,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "Toyota ATF WS and CVT Fluid FE Explained",
+      "category": "articles",
+      "path": "articles/toyota-atf-ws-and-cvt-fluid-fe-explained.md",
+      "source_url": "https://oilspecifications.org/articles/toyota-atf-ws-and-cvt-fluid-fe-explained",
+      "bytes": 10016,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "Volvo VCC C6SP and RBS0-2AE Engine-Oil Specifications Explained",
+      "category": "articles",
+      "path": "articles/volvo-vcc-c6sp-and-rbs0-2ae-engine-oil-specifications-explained.md",
+      "source_url": "https://oilspecifications.org/articles/volvo-vcc-c6sp-and-rbs0-2ae-engine-oil-specifications-explained",
+      "bytes": 9061,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "VW 507.00, VW 504.00, etc: Volkswagen Motor Oil Specifications Explained",
+      "category": "articles",
+      "path": "articles/vw-motor-oil-specifications-explained.md",
+      "source_url": "https://oilspecifications.org/articles/vw-motor-oil-specifications-explained",
+      "bytes": 8288,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "What Are The Reasons of Oil Consumption?",
+      "category": "articles",
+      "path": "articles/what-are-the-reasons-of-oil-consumption.md",
+      "source_url": "https://oilspecifications.org/articles/what-are-the-reasons-of-oil-consumption",
+      "bytes": 6376,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "What is Low Speed Pre-Ignition (LSPI) and How Can It Be Avoided?",
+      "category": "articles",
+      "path": "articles/what-is-low-speed-pre-ignition-lspi-and-how-can-it-be-avoided.md",
+      "source_url": "https://oilspecifications.org/articles/what-is-low-speed-pre-ignition-lspi-and-how-can-it-be-avoided",
+      "bytes": 3577,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "What is Oil Viscosity a.k.a. Oil Weight?",
+      "category": "articles",
+      "path": "articles/what-is-viscosity.md",
+      "source_url": "https://oilspecifications.org/articles/what-is-viscosity",
+      "bytes": 6240,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "Why does the motor oil need to be changed regulary?",
+      "category": "articles",
+      "path": "articles/why-change-oil-regularly.md",
+      "source_url": "https://oilspecifications.org/articles/why-change-oil-regularly",
+      "bytes": 3975,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "Why Engine-Oil and Gear-Oil SAE Grades Cannot Be Compared",
+      "category": "articles",
+      "path": "articles/why-engine-oil-and-gear-oil-sae-grades-cannot-be-compared.md",
+      "source_url": "https://oilspecifications.org/articles/why-engine-oil-and-gear-oil-sae-grades-cannot-be-compared",
+      "bytes": 10045,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "ZF LifeguardFluid 8 and 9 Explained",
+      "category": "articles",
+      "path": "articles/zf-lifeguardfluid-8-and-9-explained.md",
+      "source_url": "https://oilspecifications.org/articles/zf-lifeguardfluid-8-and-9-explained",
+      "bytes": 9974,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "API Oil Categories | API",
+      "category": "official",
+      "path": "official/api_org_oil_categories.md",
+      "source_url": "https://www.api.org/products-and-services/engine-oil/eolcs-categories-and-classifications/oil-categories",
+      "bytes": 12166,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "ACEA Engine Oil Sequences",
+      "category": "specifications",
+      "path": "specifications/acea.md",
+      "source_url": "https://oilspecifications.org/specifications/acea",
+      "bytes": 9535,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "API Engine Oil Service Category Charts",
+      "category": "specifications",
+      "path": "specifications/api-engine-oil.md",
+      "source_url": "https://oilspecifications.org/specifications/api-engine-oil",
+      "bytes": 10506,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "API Gear Oil Specifications",
+      "category": "specifications",
+      "path": "specifications/api-gear-oil.md",
+      "source_url": "https://oilspecifications.org/specifications/api-gear-oil",
+      "bytes": 5949,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "API Two-Cycle Motor Oil Specifications",
+      "category": "specifications",
+      "path": "specifications/api-two-cycle.md",
+      "source_url": "https://oilspecifications.org/specifications/api-two-cycle",
+      "bytes": 4940,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "American Petroleum Institute",
+      "category": "specifications",
+      "path": "specifications/api.md",
+      "source_url": "https://oilspecifications.org/specifications/api",
+      "bytes": 1532,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "BMW Oil Specifications",
+      "category": "specifications",
+      "path": "specifications/bmw.md",
+      "source_url": "https://oilspecifications.org/specifications/bmw",
+      "bytes": 4598,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "Fiat Oil Specifications",
+      "category": "specifications",
+      "path": "specifications/fiat.md",
+      "source_url": "https://oilspecifications.org/specifications/fiat",
+      "bytes": 6099,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "Ford Oil Specifications",
+      "category": "specifications",
+      "path": "specifications/ford.md",
+      "source_url": "https://oilspecifications.org/specifications/ford",
+      "bytes": 9097,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "General Motors Oil Specifications",
+      "category": "specifications",
+      "path": "specifications/general-motors.md",
+      "source_url": "https://oilspecifications.org/specifications/general-motors",
+      "bytes": 8395,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "ILSAC Oil Specifications",
+      "category": "specifications",
+      "path": "specifications/ilsac.md",
+      "source_url": "https://oilspecifications.org/specifications/ilsac",
+      "bytes": 6147,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "ISO Two-Cycle Oil Specifications",
+      "category": "specifications",
+      "path": "specifications/iso-two-cycle.md",
+      "source_url": "https://oilspecifications.org/specifications/iso-two-cycle",
+      "bytes": 5163,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "JASO Oil Specifications",
+      "category": "specifications",
+      "path": "specifications/jaso.md",
+      "source_url": "https://oilspecifications.org/specifications/jaso",
+      "bytes": 6914,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "Mercedes Oil Specifications",
+      "category": "specifications",
+      "path": "specifications/mercedes-benz.md",
+      "source_url": "https://oilspecifications.org/specifications/mercedes-benz",
+      "bytes": 5356,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "Peugeot-Citroën Oil Specifications",
+      "category": "specifications",
+      "path": "specifications/psa-peugeot-citroen.md",
+      "source_url": "https://oilspecifications.org/specifications/psa-peugeot-citroen",
+      "bytes": 7527,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "Renault Oil Specifications",
+      "category": "specifications",
+      "path": "specifications/renault.md",
+      "source_url": "https://oilspecifications.org/specifications/renault",
+      "bytes": 7133,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "Volkswagen Oil Specifications",
+      "category": "specifications",
+      "path": "specifications/volkswagen.md",
+      "source_url": "https://oilspecifications.org/specifications/volkswagen",
+      "bytes": 8754,
+      "fetched_at": "2026-12-21"
+    },
+    {
+      "ok": true,
+      "title": "Volvo Passenger Car Oil Specifications",
+      "category": "specifications",
+      "path": "specifications/volvo-passenger-car-oil-specifications.md",
+      "source_url": "https://oilspecifications.org/specifications/volvo-passenger-car-oil-specifications",
+      "bytes": 6755,
+      "fetched_at": "2026-12-21"
+    }
+  ]
+}
