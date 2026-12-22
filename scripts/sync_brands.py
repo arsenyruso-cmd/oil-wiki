@@ -9,6 +9,7 @@ Scrapes real, official product data directly from:
 Zero invented facts. Pure Python stdlib.
 """
 
+import argparse
 import concurrent.futures
 import datetime
 import html
@@ -186,17 +187,41 @@ def parse_zic(url):
                 md.extend(f"- {it}" for it in items)
                 md.append("")
         elif "фасовк" in sec_low:
-            txt = strip_tags(re.sub(r'<div class="scd-r-left".*?</div>', "", raw_row, flags=re.S))
-            if txt:
+            sku_rows = []
+            si_chunks = re.split(r'<div class="scd-si-row"[^>]*>', raw_row)
+            for srow in si_chunks[1:]:
+                vals = [strip_tags(v).strip() for v in re.findall(r'<span class="scd-si-descr"[^>]*>(.*?)</span>', srow, re.S)]
+                vals = [v for v in vals if v]
+                if len(vals) >= 2:
+                    sku_rows.append((vals[0], vals[1]))
+            if sku_rows:
                 md.append("## Фасовка и артикулы\n")
-                md.append(txt + "\n")
+                md.append("| Фасовка | Артикул |")
+                md.append("| --- | --- |")
+                for vol, art in sku_rows:
+                    md.append(f"| {vol.replace('|', '/')} | `{art.replace('|', '/')}` |")
+                md.append("")
+            else:
+                txt = strip_tags(re.sub(r'<div class="scd-r-left".*?</div>', "", raw_row, flags=re.S))
+                if txt:
+                    md.append("## Фасовка и артикулы\n")
+                    md.append(txt + "\n")
         elif "характеристик" in sec_low:
-            # Extract TDS key/value rows if present
-            pairs = re.findall(
-                r'<div class="[^"]*scd-ch-row[^"]*"[^>]*>.*?<div[^>]*>(.*?)</div>.*?<div[^>]*>(.*?)</div>',
-                raw_row,
-                re.S,
-            )
+            # Extract TDS key/value rows from <div class="scd-chars-table"><li><span>k</span><span>v</span></li>
+            pairs = []
+            ct_m = re.search(r'<div class="scd-chars-table"[^>]*>(.*?)</div>', raw_row, re.S)
+            if ct_m:
+                for li in re.findall(r"<li[^>]*>(.*?)</li>", ct_m.group(1), re.S):
+                    spans = [strip_tags(s).strip() for s in re.findall(r"<span[^>]*>(.*?)</span>", li, re.S)]
+                    spans = [s for s in spans if s]
+                    if len(spans) >= 2:
+                        pairs.append((spans[0], spans[1]))
+            if not pairs:
+                pairs = re.findall(
+                    r'<div class="[^"]*scd-ch-row[^"]*"[^>]*>.*?<div[^>]*>(.*?)</div>.*?<div[^>]*>(.*?)</div>',
+                    raw_row,
+                    re.S,
+                )
             md.append("## Физико-химические характеристики (TDS)\n")
             if pairs:
                 md.append("| Показатель | Значение |")
@@ -315,7 +340,7 @@ def parse_ravenol(url):
 
 
 def process_task(task):
-    brand, url = task
+    brand, url, target_dir = task
     slug = clean_slug(url)
     rel_path = f"brands/{brand}/{slug}.md"
     fetched_at = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
@@ -327,13 +352,13 @@ def process_task(task):
         elif brand == "ravenol":
             res = parse_ravenol(url)
         else:
-            return {"ok": False, "brand": brand, "source_url": url}
+            return {"ok": False, "brand": brand, "source_url": url, "error": "unknown brand"}
 
         if not res:
-            return {"ok": False, "brand": brand, "source_url": url}
+            return {"ok": False, "brand": brand, "source_url": url, "error": "empty or non-product page"}
 
         title, body_md = res
-        out_path = ROOT / rel_path
+        out_path = target_dir / f"{slug}.md"
         out_path.parent.mkdir(parents=True, exist_ok=True)
         frontmatter = (
             "---\n"
@@ -351,9 +376,46 @@ def process_task(task):
 
 
 def discover_zic():
-    xml = fetch_url("https://zicoil.ru/sitemap_iblock_5.xml")
-    urls = [u.strip() for u in re.findall(r"<loc>(.*?)</loc>", xml) if u.endswith(".html") and "/products/" in u]
-    return [("zic", u) for u in sorted(set(urls))]
+    by_slug = {}
+
+    def register(u, prefer=False):
+        u = u.strip()
+        if not u.endswith(".html") or "/products/" not in u:
+            return
+        slug = clean_slug(u)
+        if slug not in by_slug or (prefer and len(u) <= len(by_slug[slug])):
+            by_slug[slug] = u
+        elif len(u) < len(by_slug[slug]):
+            by_slug[slug] = u
+
+    # 1. Primary sitemap
+    try:
+        xml = fetch_url("https://zicoil.ru/sitemap_iblock_5.xml")
+        for u in re.findall(r"<loc>(.*?)</loc>", xml):
+            register(u, prefer=True)
+    except Exception as e:
+        print(f"  [WARN] ZIC sitemap fetch failed: {e}", file=sys.stderr)
+
+    # 2. HTML catalog crawl (captures products missing from sitemap, e.g. X7 FE 0W-20, X8 SE, ATF/CVT Multi)
+    queue = ["https://zicoil.ru/products/"]
+    visited = set()
+    while queue and len(visited) < 80:
+        cat_url = queue.pop(0)
+        if cat_url in visited:
+            continue
+        visited.add(cat_url)
+        try:
+            h = fetch_url(cat_url)
+        except Exception:
+            continue
+        for lnk in re.findall(r'href=["\']((?:https://zicoil\.ru)?/products/[^"\'#?]+)["\']', h):
+            full = ("https://zicoil.ru" + lnk) if lnk.startswith("/") else lnk
+            if full.endswith(".html"):
+                register(full)
+            elif full.endswith("/") and full not in visited:
+                queue.append(full)
+
+    return [("zic", u) for u in sorted(by_slug.values())]
 
 
 def discover_mannol():
@@ -398,11 +460,14 @@ def discover_ravenol():
 
 def rebuild_index_and_bundle():
     docs = []
-    for sd in ["official", "specifications", "articles", "brands"]:
+    for sd in ["official", "specifications", "articles", "brands", "vehicles"]:
         base = ROOT / sd
         if not base.exists():
             continue
         for md_file in sorted(base.rglob("*.md")):
+            # Skip temporary staging directories
+            if any(part.startswith(".tmp_") for part in md_file.parts):
+                continue
             raw = md_file.read_text(encoding="utf-8", errors="ignore")
             meta = {}
             body = raw
@@ -448,6 +513,7 @@ def rebuild_index_and_bundle():
         ("brand-mannol", "## 4. Каталог MANNOL (mannol.de/ru)"),
         ("brand-zic", "## 5. Каталог ZIC (zicoil.ru)"),
         ("brand-ravenol", "## 6. Каталог RAVENOL (ravenol.de)"),
+        ("vehicles", "## 7. Автомобили и двигатели (локальный кэш)"),
     ]
     idx = [
         "# Oil Wiki — Полный индекс первоисточников и каталогов брендов\n",
@@ -467,32 +533,89 @@ def rebuild_index_and_bundle():
 
 
 def main():
-    # Clean old brand folders before fresh sync
+    ap = argparse.ArgumentParser(description="Sync official oil brand catalogs into oil-wiki.")
+    ap.add_argument(
+        "--brand",
+        choices=["all", "zic", "mannol", "ravenol"],
+        default="all",
+        help="Sync a single brand or all brands (default: all)",
+    )
+    ap.add_argument(
+        "--force",
+        action="store_true",
+        help="Replace existing brand folder even if fetched count drops significantly",
+    )
+    ap.add_argument(
+        "--index-only",
+        action="store_true",
+        help="Only rebuild manifest.json, INDEX.md and data/wiki_data.js without fetching",
+    )
+    args = ap.parse_args()
+
+    if args.index_only:
+        rebuild_index_and_bundle()
+        return 0
+
+    selected = ["zic", "mannol", "ravenol"] if args.brand == "all" else [args.brand]
+    discoverers = {
+        "zic": discover_zic,
+        "mannol": discover_mannol,
+        "ravenol": discover_ravenol,
+    }
+
     brands_dir = ROOT / "brands"
-    if brands_dir.exists():
-        shutil.rmtree(brands_dir)
+    brands_dir.mkdir(parents=True, exist_ok=True)
 
-    print("Discovering product URLs for ZIC, MANNOL, RAVENOL...")
-    zic_tasks = discover_zic()
-    mannol_tasks = discover_mannol()
-    ravenol_tasks = discover_ravenol()
-    print(f"Found -> ZIC: {len(zic_tasks)}, MANNOL: {len(mannol_tasks)}, RAVENOL: {len(ravenol_tasks)}")
+    for b in selected:
+        print(f"Discovering product URLs for {b.upper()}...")
+        try:
+            raw_tasks = discoverers[b]()
+        except Exception as e:
+            print(f"  [ERROR] Discovery failed for {b.upper()}: {e} (keeping existing local catalog)", file=sys.stderr)
+            continue
 
-    all_tasks = zic_tasks + mannol_tasks + ravenol_tasks
-    ok_by_brand = {"zic": 0, "mannol": 0, "ravenol": 0}
-    fail_by_brand = {"zic": 0, "mannol": 0, "ravenol": 0}
+        print(f"  Found {len(raw_tasks)} URLs for {b.upper()}")
+        if not raw_tasks:
+            print(f"  [WARN] 0 URLs discovered for {b.upper()} — keeping existing local catalog", file=sys.stderr)
+            continue
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=12) as ex:
-        for res in ex.map(process_task, all_tasks):
-            b = res["brand"]
-            if res["ok"]:
-                ok_by_brand[b] += 1
-            else:
-                fail_by_brand[b] += 1
+        tmp_dir = brands_dir / f".tmp_{b}"
+        if tmp_dir.exists():
+            shutil.rmtree(tmp_dir)
+        tmp_dir.mkdir(parents=True, exist_ok=True)
 
-    print("Brand sync summary:")
-    for b in ("zic", "mannol", "ravenol"):
-        print(f"  {b.upper():8s}: OK={ok_by_brand[b]}, Failed/Skipped={fail_by_brand[b]}")
+        tasks = [(brand, url, tmp_dir) for brand, url in raw_tasks]
+        ok_count = 0
+        failed = []
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=12) as ex:
+            for res in ex.map(process_task, tasks):
+                if res["ok"]:
+                    ok_count += 1
+                else:
+                    failed.append(res)
+
+        final_dir = brands_dir / b
+        old_count = len(list(final_dir.glob("*.md"))) if final_dir.exists() else 0
+
+        print(f"  {b.upper():8s}: OK={ok_count}, Failed/Skipped={len(failed)} (previous={old_count})")
+        for fail in failed[:15]:
+            print(f"    - SKIP: {fail.get('source_url')} ({fail.get('error', 'unknown')})")
+        if len(failed) > 15:
+            print(f"    ... and {len(failed) - 15} more skipped/failed")
+
+        if ok_count == 0 or (old_count >= 10 and ok_count < old_count * 0.5 and not args.force):
+            print(
+                f"  [ABORT] Refusing to replace {final_dir} (fetched {ok_count} vs previous {old_count}). "
+                f"Use --force to override.",
+                file=sys.stderr,
+            )
+            shutil.rmtree(tmp_dir, ignore_errors=True)
+            continue
+
+        if final_dir.exists():
+            shutil.rmtree(final_dir)
+        tmp_dir.rename(final_dir)
 
     rebuild_index_and_bundle()
     return 0
