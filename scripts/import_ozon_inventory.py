@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-Imports Ozon Seller product report (.xlsx) into oil-wiki/inventory/ozon_oils.json.
+Imports Ozon Seller product report (.xlsx) into an external local inventory JSON.
 Filters strictly to 'Автомобильные масла', parses stock, prices, volumes, and Ozon product URLs
 (ozon.ru/product/<SKU>), and links each SKU to its matching oil-wiki/brands/<brand>/*.md card.
 
 Usage:
-  python scripts/import_ozon_inventory.py <path_to_ozon_report.xlsx>
+  python scripts/import_ozon_inventory.py <path_to_ozon_report.xlsx> --output <external_inventory.json>
 """
 
 import argparse
@@ -20,7 +20,6 @@ import openpyxl
 
 ROOT = Path(__file__).resolve().parent.parent
 BUNDLE = ROOT / "data" / "wiki_data.js"
-OUT_JSON = ROOT / "inventory" / "ozon_oils.json"
 
 CYR_TO_LAT = str.maketrans("АВЕКМНОРСТХавекмнорстх", "ABEKMHOPCTXabekmhopctx")
 
@@ -219,9 +218,13 @@ def match_doc(brand, title, by_brand, mannol_by_code):
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    ap = argparse.ArgumentParser(description="Import Ozon Seller Excel report into oil-wiki/inventory/ozon_oils.json.")
+    ap = argparse.ArgumentParser(description="Import Ozon Seller Excel report into external local inventory JSON.")
     ap.add_argument("xlsx", help="Path to Ozon Excel report (e.g. Товары_21.12.2026.xlsx)")
+    ap.add_argument("--output", type=Path, required=True, help="Output JSON outside this public repository")
     args = ap.parse_args()
+    out_json = args.output.resolve()
+    if out_json.is_relative_to(ROOT.resolve()):
+        ap.error("Inventory output must be outside the public Git repository")
 
     xlsx_path = Path(args.xlsx)
     if not xlsx_path.exists():
@@ -314,7 +317,7 @@ def main():
             "match_how": match_how,
         })
 
-    OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
+    out_json.parent.mkdir(parents=True, exist_ok=True)
     payload = {
         "imported_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "source_file": xlsx_path.name,
@@ -323,9 +326,9 @@ def main():
         "matched_to_wiki": sum(1 for x in items if x["doc_path"]),
         "items": items,
     }
-    OUT_JSON.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+    out_json.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    print(f"Imported {len(items)} oils ({payload['in_stock_oils']} in stock, {payload['matched_to_wiki']} matched to oil-wiki) -> {OUT_JSON}")
+    print(f"Imported {len(items)} oils ({payload['in_stock_oils']} in stock, {payload['matched_to_wiki']} matched to oil-wiki) -> {out_json}")
     print("\nBy brand (matched / total):")
     for b, cnt in brand_stats.most_common():
         print(f"  {b:20s}: matched={matched_stats[b]:3d} / total={cnt:3d}")

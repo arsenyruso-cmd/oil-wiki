@@ -19,9 +19,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BUNDLE = ROOT / "data" / "wiki_data.js"
-OZON_INVENTORY = ROOT / "inventory" / "ozon_oils.json"
-INVENTORY_JSON = ROOT / "inventory" / "our_skus.json"
-INVENTORY_TXT = ROOT / "inventory" / "our_skus.txt"
 
 
 # Backward-compatible specification patterns (newer official standards supersede older ones)
@@ -111,15 +108,19 @@ def load_docs():
     return docs
 
 
-def load_ozon_inventory():
-    """Returns (by_doc_path_in_stock, all_in_stock_items) from inventory/ozon_oils.json."""
+def load_ozon_inventory(inventory_path):
+    """Returns (by_doc_path_in_stock, all_in_stock_items) from a selected inventory file."""
     by_doc = {}
     all_in_stock = []
-    if not OZON_INVENTORY.exists():
+    if inventory_path is None:
         return by_doc, all_in_stock
+    if not inventory_path.is_file():
+        raise ValueError(f"Inventory file not found: {inventory_path}")
     try:
-        data = json.loads(OZON_INVENTORY.read_text(encoding="utf-8"))
-        for it in data.get("items", []):
+        data = json.loads(inventory_path.read_text(encoding="utf-8"))
+        if not isinstance(data.get("items"), list):
+            raise ValueError("Inventory items must be a list")
+        for it in data["items"]:
             if not it.get("in_stock"):
                 continue
             all_in_stock.append(it)
@@ -128,8 +129,8 @@ def load_ozon_inventory():
                 by_doc.setdefault(dp, []).append(it)
         for dp in by_doc:
             by_doc[dp].sort(key=lambda x: (x.get("volume_l") is None, x.get("volume_l") or 9999, x.get("price_rub") or 0))
-    except Exception:
-        pass
+    except Exception as exc:
+        raise ValueError(f"Invalid inventory file: {inventory_path}") from exc
     return by_doc, all_in_stock
 
 
@@ -148,27 +149,6 @@ def format_ozon_offers(offers, max_items=4):
     if len(offers) > len(chosen):
         parts.append(f"+{len(offers) - len(chosen)} фас.")
     return "; ".join(parts)
-
-
-def load_inventory_skus():
-    skus = set()
-    if INVENTORY_JSON.exists():
-        try:
-            data = json.loads(INVENTORY_JSON.read_text(encoding="utf-8"))
-            if isinstance(data, list):
-                skus.update(str(x).strip().upper() for x in data if str(x).strip())
-            elif isinstance(data, dict):
-                for v in data.values():
-                    if isinstance(v, list):
-                        skus.update(str(x).strip().upper() for x in v if str(x).strip())
-        except Exception:
-            pass
-    if INVENTORY_TXT.exists():
-        for ln in INVENTORY_TXT.read_text(encoding="utf-8", errors="ignore").splitlines():
-            s = ln.split("#", 1)[0].strip().upper()
-            if s:
-                skus.add(s)
-    return skus
 
 
 def matches_sae(doc, sae_grade):
@@ -333,7 +313,8 @@ def main():
     ap.add_argument("--sae", help="Exact SAE viscosity grade filter (e.g. 0W-20, 5W-30, 75W-90)")
     ap.add_argument("--spec", nargs="+", default=[], help="Required spec(s) with backward-compatible matching (e.g. 'API SP' 'ACEA C5')")
     ap.add_argument("--q", nargs="+", default=[], help="Required free-text search terms (all must match)")
-    ap.add_argument("--in-stock", action="store_true", help="Filter to products whose SKU appears in inventory/our_skus.json or .txt")
+    ap.add_argument("--inventory", type=Path, help="Explicit store inventory JSON from a verified export (default: no inventory)")
+    ap.add_argument("--in-stock", action="store_true", help="Filter to available matched products in the specified inventory")
     ap.add_argument("--compare", action="store_true", help="Print a compact TDS + approvals + SKU comparison table")
     ap.add_argument("--limit", type=int, default=12, help="Max results to return (default: 12)")
     ap.add_argument("--full", action="store_true", help="Print full Markdown body of matched documents")
@@ -341,7 +322,12 @@ def main():
     args = ap.parse_args()
 
     docs = load_docs()
-    ozon_by_doc, ozon_all_in_stock = load_ozon_inventory()
+    if args.in_stock and args.inventory is None:
+        ap.error("--in-stock requires --inventory with a verified store export")
+    try:
+        ozon_by_doc, ozon_all_in_stock = load_ozon_inventory(args.inventory)
+    except ValueError as exc:
+        ap.error(str(exc))
 
     if args.show:
         target = args.show.replace("\\", "/").lstrip("./")
@@ -367,9 +353,6 @@ def main():
         print(f"Not found: {target}", file=sys.stderr)
         return 1
 
-    inv_skus = load_inventory_skus() if (args.in_stock and not ozon_by_doc) else set()
-    if args.in_stock and not ozon_by_doc and not inv_skus:
-        print("[WARN] --in-stock requested, but inventory/ozon_oils.json (or our_skus.*) is missing or empty.", file=sys.stderr)
 
     brand_f = (args.brand or "").strip().upper()
     cat_f = (args.category or "").strip().lower()
@@ -389,14 +372,8 @@ def main():
             continue
         if args.spec and not all(matches_spec(d, sp) for sp in args.spec):
             continue
-        if args.in_stock:
-            if ozon_by_doc:
-                if d.get("path") not in ozon_by_doc:
-                    continue
-            elif inv_skus:
-                body_up = (d.get("body_md") or "").upper()
-                if not any(sku in body_up for sku in inv_skus):
-                    continue
+        if args.in_stock and d.get("path") not in ozon_by_doc:
+            continue
         sc = score_doc(d, args.q)
         if sc > 0:
             matched.append((sc, d))
@@ -436,7 +413,7 @@ def main():
         print()
 
     # Fallback: if no wiki docs matched a brand that exists in Ozon inventory (e.g. Rosneft, Wolf, FANFARO), surface direct Ozon rows
-    if not matched and ozon_all_in_stock and (brand_f or args.sae or args.q):
+    if not matched and ozon_all_in_stock and not args.spec and (brand_f or args.sae or args.q):
         direct = []
         for it in ozon_all_in_stock:
             if brand_f and (it.get("brand") or "").upper() != brand_f:

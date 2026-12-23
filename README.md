@@ -52,3 +52,17 @@ python scripts/query.py --show brands/zic/zic-top-es-0w-20.md
 python scripts/sync_oil_wiki.py
 python scripts/sync_brands.py
 ```
+
+## Изменения рабочей ветки work-hub
+
+Навык для агентской работы находится в .agents/skills/oil-wiki/SKILL.md.
+Обычный CLI-поиск больше не использует опубликованный снимок остатков.
+Для работы с конкретным магазином явно укажите проверенную свежую выгрузку:
+
+    python scripts/import_ozon_inventory.py "<report.xlsx>" --output "<external-directory>/ozon_oils.json"
+    python scripts/query.py --brand ZIC --sae 0W-20 --inventory "<external-directory>/ozon_oils.json" --in-stock --compare
+
+Для импорта необходим openpyxl. Импорт в каталог репозитория отклоняется.
+GitHub-репозиторий публичный: коммерческие выгрузки и данные магазинов
+хранятся вне него. При доработке добавляйте на коммит только проверенные файлы,
+публикуйте свои коммиты в work-hub, не в main.
